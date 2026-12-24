@@ -2,9 +2,9 @@
 
 Local Markdown search and graph queries for macOS and Linux. The CLI and local daemon ship as one binary. No Rust installation or online account is required at runtime.
 
-## Upgrading to 0.4
+## Upgrading to 0.5
 
-Stop each existing daemon with the old CLI before upgrading. Protocol 3 requires matching clients and daemons. The default now reads Markdown only. Directory metadata, facets and custom relations require an explicit model. Validate older models against engine 0.4 in a separate WK_HOME before switching.
+Stop each existing daemon with the old CLI before upgrading. Protocol 3 requires matching clients and daemons. The default now reads Markdown only. Directory metadata, facets and custom relations require an explicit model. Validate older models against engine 0.5 in a separate WK_HOME before switching.
 
 New registrations discover a trusted root's `.wikimesh/model.yaml`. To keep the model outside the indexed directory, use `wk vault add notes /path/to/data --template /path/to/model.yaml`. Check the model with `wk template check /path/to/model.yaml`. Inspect active mappings with `wk template info --json` and read named parts with `wk read ID --part ROLE`.
 
@@ -49,7 +49,7 @@ Download the matching archive and SHA256SUMS from [Releases](https://github.com/
 Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
 
 ```sh
-pkg=wikimesh-0.4.0-macos-arm64.tar.gz
+pkg=wikimesh-0.5.0-macos-arm64.tar.gz
 grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
 ```
 
@@ -57,6 +57,10 @@ Use `sha256sum -c -` on Linux. The standalone archive contains only wk. Keep it 
 
 Support: arthur.wang.wsx@gmail.com
 
-## Output in 0.4
+## Output in 0.5
 
 Queries default to compact text. For automation, pass `--json` or `--format json`. Use `--detail brief` for navigation or `--detail full` for all fields. Markdown is available with `--format markdown`. Only map supports Mermaid. Plain read returns the source verbatim. Existing models declaring `^0.3` remain supported. Restart the daemon on upgrade.
+
+## Offline authoring checks
+
+Run `wk inspect` and `wk check` in the vault root without registration. To review a change, save `wk snapshot --json` to a new private file outside the vault before editing, then run `wk diff /path/to/baseline.json`. Use `wk affected ID` before renaming a document. Existing literal `^0.4` models remain supported. Optional scenario packages and AI skills are separate from the binary.
