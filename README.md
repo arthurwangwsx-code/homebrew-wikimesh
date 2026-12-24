@@ -2,6 +2,12 @@
 
 Local Markdown search and graph queries for macOS and Linux. The CLI and local daemon ship as one binary. No Rust installation or online account is required at runtime.
 
+## Upgrading to 0.3
+
+Stop each existing daemon with the old CLI before upgrading. Protocol 3 requires matching clients and daemons. The default now reads Markdown only. Directory metadata, facets and custom relations require an explicit model. Validate older models against engine 0.3 in a separate WK_HOME before switching.
+
+New registrations discover a trusted root's `.wikimesh/model.yaml`. To keep the model outside the indexed directory, use `wk vault add notes /path/to/data --template /path/to/model.yaml`. Check the model with `wk template check /path/to/model.yaml`. Inspect active mappings with `wk template info --json` and read named parts with `wk read ID --part ROLE`.
+
 ## Homebrew
 
 ```sh
@@ -41,7 +47,7 @@ Download the matching archive and SHA256SUMS from [Releases](https://github.com/
 Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
 
 ```sh
-pkg=wikimesh-0.2.0-macos-arm64.tar.gz
+pkg=wikimesh-0.3.0-macos-arm64.tar.gz
 grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
 ```
 
