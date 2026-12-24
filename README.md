@@ -49,7 +49,7 @@ Download the matching archive and SHA256SUMS from [Releases](https://github.com/
 Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
 
 ```sh
-pkg=wikimesh-0.3.3-macos-arm64.tar.gz
+pkg=wikimesh-0.3.4-macos-arm64.tar.gz
 grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
 ```
 
