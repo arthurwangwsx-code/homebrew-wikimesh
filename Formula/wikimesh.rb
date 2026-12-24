@@ -1,27 +1,27 @@
 class Wikimesh < Formula
   desc "Query local Markdown knowledge graphs"
   homepage "https://github.com/arthurwangwsx-code/homebrew-wikimesh"
-  version "0.5.0"
+  version "0.5.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.0/wikimesh-0.5.0-macos-arm64.tar.gz"
-      sha256 "9df879b377e6bc21e8abf9c69e154e348a3ac22620cf1586ef79d5dfac5e4816"
+      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.1/wikimesh-0.5.1-macos-arm64.tar.gz"
+      sha256 "0539ce19852de70f4a751e9f3647bd200befa32fe6282123df6c9a17be0d5f12"
     end
     on_intel do
-      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.0/wikimesh-0.5.0-macos-x86_64.tar.gz"
-      sha256 "ee5c7eeb633dc8211080ef77b2db79404487a9d1bd3d75b9749bb2768debde00"
+      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.1/wikimesh-0.5.1-macos-x86_64.tar.gz"
+      sha256 "e26c00b170936743d83a50646528c96d7d5612255a9bb571d233090ab832a6f1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.0/wikimesh-0.5.0-linux-arm64.tar.gz"
-      sha256 "4b944c26ecf0c66ac2997021d75f9b16608d645c7dafe714df0ad23b38eee7b8"
+      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.1/wikimesh-0.5.1-linux-arm64.tar.gz"
+      sha256 "0dc92bbe42d647e5b61a42d5edbf89e3989758ded86ac01cc8cdec9fb63adb6b"
     end
     on_intel do
-      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.0/wikimesh-0.5.0-linux-x86_64.tar.gz"
-      sha256 "ba52ed56b4cc16a732ee2f0263616abe068582fef5932fefa64d8db9891226d2"
+      url "https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.5.1/wikimesh-0.5.1-linux-x86_64.tar.gz"
+      sha256 "52ae47ee3b355127f5d2616f266a6bd36d2403b9040f616d93c44020de13ae48"
     end
   end
 

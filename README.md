@@ -49,7 +49,7 @@ Download the matching archive and SHA256SUMS from [Releases](https://github.com/
 Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
 
 ```sh
-pkg=wikimesh-0.5.0-macos-arm64.tar.gz
+pkg=wikimesh-0.5.1-macos-arm64.tar.gz
 grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
 ```
 
@@ -64,3 +64,7 @@ Queries default to compact text. For automation, pass `--json` or `--format json
 ## Offline authoring checks
 
 Run `wk inspect` and `wk check` in the vault root without registration. To review a change, save `wk snapshot --json` to a new private file outside the vault before editing, then run `wk diff /path/to/baseline.json`. Use `wk affected ID` before renaming a document. Existing literal `^0.4` models remain supported. Optional scenario packages and AI skills are separate from the binary.
+
+## Evidence in 0.5.1
+
+Use `wk evidence ID` for verified source text and incident edges in one response. Use `--links-only` to skip bodies. Omitting IDs is allowed for up to four indexed nodes. Check truncation before relying on the result.
