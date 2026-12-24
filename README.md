@@ -1,0 +1,50 @@
+# WikiMesh · wk
+
+Local Markdown search and graph queries for macOS and Linux. The CLI and local daemon ship as one binary. No Rust installation or online account is required at runtime.
+
+## Homebrew
+
+```sh
+brew install arthurwangwsx-code/wikimesh/wikimesh
+wk --version
+```
+
+To try it with a directory you control, replace the example path below. The default model is built in. Use a dedicated directory containing only files you want indexed.
+
+```sh
+wk vault add notes "$HOME/notes"
+wk start
+wk --vault notes stats
+wk --vault notes search "example"
+wk stop
+```
+
+Stop your instance before upgrading or uninstalling.
+
+```sh
+brew update
+brew upgrade arthurwangwsx-code/wikimesh/wikimesh
+wk start
+```
+
+```sh
+wk stop
+brew uninstall arthurwangwsx-code/wikimesh/wikimesh
+```
+
+Uninstalling leaves your registered directories and local settings intact. Use `wk vault remove notes` to unregister a directory without deleting it. The default state directory is `~/.wikimesh`. Multiple clients sharing a state directory use the same daemon.
+
+## Standalone
+
+Download the matching archive and SHA256SUMS from [Releases](https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases). Use macos-arm64 for Apple Silicon, macos-x86_64 for Intel Macs, linux-arm64 for AArch64 Linux or linux-x86_64 for x86-64 Linux.
+
+Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
+
+```sh
+pkg=wikimesh-0.2.0-macos-arm64.tar.gz
+grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
+```
+
+Use `sha256sum -c -` on Linux. The standalone archive contains only wk. Keep it on your PATH and remove that file to uninstall. Checksums verify download integrity. The macOS binaries are not Developer ID notarized. Follow your device policy.
+
+Support: arthur.wang.wsx@gmail.com
