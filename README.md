@@ -21,6 +21,7 @@ To try it with a directory you control, replace the example path below. The defa
 wk vault add notes "$HOME/notes"
 wk start
 wk --vault notes stats
+wk --vault notes map --budget 2000
 wk --vault notes search "example"
 wk stop
 ```
@@ -47,7 +48,7 @@ Download the matching archive and SHA256SUMS from [Releases](https://github.com/
 Example for Apple Silicon, from a fresh download directory with no existing wk file, after checking the release and publisher:
 
 ```sh
-pkg=wikimesh-0.3.1-macos-arm64.tar.gz
+pkg=wikimesh-0.3.2-macos-arm64.tar.gz
 grep -F "  $pkg" SHA256SUMS | shasum -a 256 -c - && tar -xzf "$pkg" wk && ./wk --version
 ```
 
