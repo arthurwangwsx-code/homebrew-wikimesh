@@ -1,4 +1,26 @@
-# WikiMesh · wk
+# WikiMesh Skill 0.7.0
+
+[Download the Skill](https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.7.0/wikimesh-0.7.0.zip) · [SHA-256 file](https://github.com/arthurwangwsx-code/homebrew-wikimesh/releases/download/v0.7.0/wikimesh-0.7.0.zip.sha256)
+
+Use Node.js 22+ to check a Markdown knowledge base offline. The ZIP contains one Skill, five optional template packs and a bundled JavaScript checker. Git is optional. No daemon, Rust, npm install or global wk required.
+
+Download both assets to a clean folder. Verify the ZIP, extract it, then verify its contents.
+
+```sh
+shasum -a 256 -c wikimesh-0.7.0.zip.sha256
+unzip -q wikimesh-0.7.0.zip
+(cd wikimesh && shasum -a 256 -c SHA256SUMS && node scripts/check.mjs --version)
+```
+
+Place the entire `wikimesh` folder in your agent's skills directory, following the host's local policy. Reload the host. For a direct check from the extracted folder, run `node scripts/check.mjs /path/to/notes --json`. Structure checks cannot verify factual accuracy.
+
+ZIP SHA-256 `b9a8fd9a282a11720908b364cfb6b6764b0a7e4658b81254cd02de5ffa09ce2c`
+
+The Homebrew formula still installs the legacy 0.5.1 CLI. The Skill is distributed separately. Use the ZIP above instead of GitHub's automatic source archives.
+
+---
+
+# Legacy CLI 0.5.1
 
 Local Markdown search and graph queries for macOS and Linux. The CLI and local daemon ship as one binary. No Rust installation or online account is required at runtime.
 
